@@ -3,9 +3,9 @@ name: Regression tests
 
 on:  # yamllint disable-line rule:truthy
   push:
-    branches: [master]
+    branches: [vimbo]
   pull_request:
-    branches: [master]
+    branches: [vimbo]
   workflow_dispatch:
 
 permissions:
@@ -66,6 +66,9 @@ jobs:
             230a9e05a8a7d9daa083b1f6e86edba6eb1ec6402a6a258432fe4245cdc4a95f \
             bin/compiler.jar | sha256sum --check
           npm ci --prefix bin --ignore-scripts
+
+      - name: Bootstrap Icons font URLs pass the Angie query allowlist
+        run: php ci/test-bootstrap-icon-font-urls.php
 
       - name: Regenerate and compare committed browser assets
         run: |
