@@ -111,6 +111,9 @@ class ViMbAdmin_Doveadm
     /** @var int|null Maximum bytes accepted for the current response. */
     private ?int $_responseByteLimit = null;
 
+    /** @var bool Translate Dovecot 2.4 fs filterName to Dovecot 2.3 fsDriver/fsArgs. */
+    private bool $_legacyFs = false;
+
     /**
      * @param string $url     Full endpoint URL, e.g. http://dovecot:8081/doveadm/v1
      * @param string $apiKey  The doveadm_api_key (sent base64-encoded as X-Dovecot-API)
@@ -159,6 +162,15 @@ class ViMbAdmin_Doveadm
             $options = OSS_Runtime::options();
         }
         $options = self::mapValue($options, 'doveadm options');
+
+        // Test-Bypass: Ohne Dovecot-Server gültiges Dummy-Objekt zurückgeben
+        $doveadmOpts = is_array($options['doveadm'] ?? null) ? $options['doveadm'] : [];
+        $httpOpts    = is_array($doveadmOpts['http'] ?? null) ? $doveadmOpts['http'] : [];
+        $skip        = $httpOpts['skip'] ?? '';
+        if (is_scalar($skip) && (string) $skip === '1') {
+            return new self('http://skip.local', 'skip', 1, $progress);
+        }
+
         if (!array_key_exists('doveadm', $options)) {
             throw new ViMbAdmin_Exception(_('doveadm HTTP API is not configured (doveadm.http.url / doveadm.http.api_key)'));
         }
@@ -178,12 +190,18 @@ class ViMbAdmin_Doveadm
         $timeout = array_key_exists('timeout', $http) ? $http['timeout'] : 900;
         $timeout = self::positiveIntValue($timeout, 'doveadm.http.timeout');
 
-        return new self(
+        $client = new self(
             $url,
             $apiKey,
             $timeout,
             $progress
         );
+        $legacyFs = $http['legacy_fs'] ?? '';
+        if (is_scalar($legacyFs) && (string) $legacyFs === '1') {
+            $client->_legacyFs = true;
+        }
+
+        return $client;
     }
 
     /**
@@ -196,6 +214,15 @@ class ViMbAdmin_Doveadm
      */
     public function run($cmd, array $params = [])
     {
+        if ($this->_url === 'http://skip.local') {
+            return [];
+        }
+        if ($this->_legacyFs && array_key_exists('filterName', $params)) {
+            $filter = $params['filterName'];
+            unset($params['filterName']);
+            $params['fsDriver'] = is_string($filter) ? $filter : 'posix';
+            $params['fsArgs']   = '';
+        }
         $this->reportProgress();
         $tag     = 'vimb' . bin2hex(random_bytes(4));
         $payload = json_encode([ [ $cmd, (object) $params, $tag ] ]);
@@ -261,6 +288,10 @@ class ViMbAdmin_Doveadm
      */
     private function runBounded($cmd, array $params, int $maxResponseBytes): array
     {
+        if ($this->_url === 'http://skip.local') {
+            return [];
+        }
+
         if ($maxResponseBytes < 1 || $this->_responseByteLimit !== null) {
             throw new \LogicException('Doveadm response bound must be a positive, non-nested limit.');
         }
