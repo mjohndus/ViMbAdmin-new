@@ -32,7 +32,7 @@ function checkTriggers(workflow) {
   for (const event of workflowEvents) {
     assert.ok(Object.hasOwn(workflow.on ?? {}, event), 'all workflow triggers required');
   }
-  assert.deepEqual(workflow.on.push, { branches: ['vimbo'] },
+  assert.deepEqual(workflow.on.push, { branches: ['master'] },
     'merged-tree checks require an unfiltered master push');
 }
 
