@@ -2,9 +2,9 @@ name: Security scan (SAST)
 
 on:
   push:
-    branches: [vimbo]
+    branches: [master]
   pull_request:
-    branches: [vimbo]
+    branches: [master]
   schedule:
     # Weekly re-scan so new Semgrep rules catch latent issues.
     - cron: '27 4 * * 1'
