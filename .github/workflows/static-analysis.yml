@@ -3,9 +3,9 @@ name: Static analysis
 
 on:  # yamllint disable-line rule:truthy
   push:
-    branches: [vimbo]
+    branches: [master]
   pull_request:
-    branches: [vimbo]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
