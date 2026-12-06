@@ -105,7 +105,7 @@
     "application/configs/application.ini.dist": "0e9c8537a2ccccc3b45095586654d66eb85fc030f9df0cf0ba137aa0b0e16f80",
     "application/controllers/McpController.php": "f39c2f195bb354a6185423fc583e5541dbbc1cc743ceea3c1e9c003eb8db2b9c",
     "application/views/header-css.phtml": "9f80d9e1df52005e5a5396cbbbdf8fa89e76867f401462f12132587f87ed00c3",
-    "application/views/header.phtml": "832673be6fc911de1d130de0dd31c01715430d060233f212c176f7fd64cb6e8c",
+    "application/views/header.phtml": "1ac564b03c980e9777d5c64330f03290c7d4fa963a301f50745a987ff32a29e5",
     "public/css/800-bootstrap.css": "ac088c0931a39f5c2c4690c57f88cc72d6bbf89f151c3e4387a67f3bb597d3f8",
     "public/css/815-bootstrap-icons-v1.13.1.css": "441fa781d42863b84943745f810e60cb3ec092ba64828b53eee696da4c24d48e",
     "public/css/816-datatables-bootstrap5.css": "92a010aa4be02fb5de612cad3aeefc67cdd18ba24529767b9625e60dc70d0c8e",
