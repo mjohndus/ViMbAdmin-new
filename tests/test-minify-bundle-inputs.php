@@ -113,6 +113,7 @@ $expectedCss = [
     '895-bootstrap-override.css',
     '920-style.css',
     '930-popup.css',
+    '950-custom-bs5-fix.css',
 ];
 
 $check('the JS bundle inputs are exactly the live assets, in order', $jsNames === $expectedJs, $jsNames, $expectedJs);
