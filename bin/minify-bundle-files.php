@@ -63,6 +63,7 @@ return [
         '895-bootstrap-override.css',
         '920-style.css',
         '930-popup.css',
+        '950-custom-bs5-fix.css',
     ],
 
     // Assets present in public/js / public/css but deliberately NOT bundled
